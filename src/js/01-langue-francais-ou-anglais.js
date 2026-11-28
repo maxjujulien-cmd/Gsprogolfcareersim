@@ -1491,7 +1491,7 @@ I18N_RX.push([/^Saison (\d{4})$/, 'Season $1'], [/^Qui va monter en Ligue (\d) \
   [/^n° (\d+) l’an passé$/, 'No. $1 last year'], [/^Classé n° (\d+) dans le Top 30 des espoirs$/, 'Ranked #$1 in the Top 30 Prospects'], [/^Top 30 Prospects (\d{4}) · et ce qu’ils sont devenus$/, 'Top 30 Prospects $1 · and what became of them'], [/^Top 30 Prospects (\d{4})$/, 'Top 30 Prospects $1'],
   [/^(\d+) ans \((\d{4})\)$/, '$1 yrs ($2)'], [/^n° (\d+)$/, 'No. $1']);
 Object.assign(I18N_EN, { 'Année précédente': 'Previous year', 'Année suivante': 'Next year', 'Choisir une année': 'Choose a year' });   // v455
-Object.assign(I18N_EN, { 'Copier la sauvegarde': 'Copy the save', 'Pour la reprendre : Charger une partie › coller le texte.': 'To restore it: Load a game › paste the text.', 'Sauvegarde copiée': 'Save copied', 'Sélectionné : copie-le avec le menu du téléphone': 'Selected: copy it with your phone’s menu' });   // v456
-Object.assign(I18N_EN, { 'Le téléchargement direct n’a pas fonctionné ici. Copie ce texte à la place :': 'Direct download didn’t work here. Copy this text instead:' });   // v456
+Object.assign(I18N_EN, { 'Copier la sauvegarde': 'Copy the save', 'Pour la reprendre : Charger une partie › coller le texte.': 'To restore it: Load a game › paste the text.', 'Sauvegarde copiée': 'Save copied', 'Sélectionné : copie-le avec le menu du téléphone': 'Selected: copy it with your phone’s menu' });   // v459
+Object.assign(I18N_EN, { 'Le téléchargement direct n’a pas fonctionné ici. Copie ce texte à la place :': 'Direct download didn’t work here. Copy this text instead:' });   // v459
 Object.assign(I18N_EN, { 'Sauvegarde (texte)': 'Save (text)' });
-Object.assign(I18N_EN, { 'Une boîte « Enregistrer sous » s’ouvre : tu y choisis aussi le dossier.': 'A “Save as” window opens: you also choose the folder there.' });   // v456
+Object.assign(I18N_EN, { 'Une boîte « Enregistrer sous » s’ouvre : tu y choisis aussi le dossier.': 'A “Save as” window opens: you also choose the folder there.' });   // v459

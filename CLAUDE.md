@@ -37,6 +37,9 @@ Ce fichier sert à mieux connaître Max d'une session à l'autre. **À la fin d'
 - Il repère les biais du monde généré (trop de Québécois parmi les Canadiens) et préfère le réalisme des proportions à un clin d'œil local.
 - Il veut que tout soit au même endroit : un seul dépôt GitHub, tout y est enregistré à chaque changement.
 - **Ne rien changer dans le jeu tant qu'on n'a pas conclu ensemble** (28 nov. 2026 : la fiche du golfeur intégrée trop tôt en v452 a été retirée). Pour remettre les choses en ordre, il préfère déplacer des lignes (glisser-déposer) plutôt que tout recopier ; il aime qu'on regroupe ce qui va ensemble (niveau + sa courbe, rang + points) pour trouver l'info vite.
+- Il préfère qu'on vérifie et corrige tout d'un coup plutôt qu'au cas par cas (positions de tous les terrains, v457).
+- Pour les terrains, il veut des fiches riches et détaillées (décor, histoire, trous marquants), avec le lien YouTube de l'aperçu à côté de chaque nom.
+- Pour choisir un terrain GSPro, il cherche d'abord la beauté et le plaisir : bord de mer / falaises et désert / montagne, et surtout pas trop punitif. Le prestige et la ligue ne comptent pas. Il veut toute la liste classée et présentée en détail.
 
 ## Décisions d'équilibre à respecter (novembre 2026)
 
@@ -69,7 +72,7 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
 
 ## À chaque nouvelle version
 
-1. Numéro de version suivant (dernière : **v456**), noté dans les commentaires du code modifié, **et dans `GAME_V` (`src/js/02-carriere-de-golf-moteur-de.js`)** : c'est le numéro affiché en bas à gauche du jeu (v432, choix de Max).
+1. Numéro de version suivant (dernière : **v459**), noté dans les commentaires du code modifié, **et dans `GAME_V` (`src/js/02-carriere-de-golf-moteur-de.js`)** : c'est le numéro affiché en bas à gauche du jeu (v432, choix de Max).
 2. **Vérifications en trois niveaux** (décision de Max, 27 novembre 2026 : les vérifications répétées coûtaient trop de temps et de données) :
    - **Toujours** (moins d'une minute) : `npm run build`, puis `npm test` **une seule fois** (aller-retour, démarrage, et un seul passage du test anglais).
    - **Seulement quand c'est pertinent** : **une seule** capture 1920 × 1080 pour un changement visible ; le test anglais relancé plusieurs fois seulement après un gros ajout de textes (nouvelle page) ; une ronde jouée depuis une sauvegarde chargée seulement si le changement touche au chargement des parties ou au déroulement d'une ronde ; le banc d'essai seulement pour un changement d'équilibre.
@@ -77,7 +80,7 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
 3. Mettre à jour `docs/parametres.md` (et le README si besoin).
 4. **Commit et push sur GitHub, toujours, à la fin de chaque changement.** Ne jamais laisser une version seulement dans l'artifact ou dans un fichier envoyé.
 5. Envoyer à Max le fichier autonome `IndoorGolfCareer-vNNN.html`.
-6. **Republier l'artifact « Indoor Golf Career »** (https://claude.ai/artifact/NijQgQmv7xLd7eQfKQ73vB) **à chaque nouvelle version** (décision de Max, 27 novembre 2026) : publier `dist/index.html` avec `url`, et un fichier de données (`ootp-names.js`, `ootp-names-extra.js`, `terrains-data.js`) seulement s'il a changé (le relire d'abord avec `action: read` et `path`). L'artifact est partagé « toute personne ayant le lien » : attention à la photo du trophée (voir plus bas). Dernière publication : v456.
+6. **Republier l'artifact « Indoor Golf Career »** (https://claude.ai/artifact/NijQgQmv7xLd7eQfKQ73vB) **à chaque nouvelle version** (décision de Max, 27 novembre 2026) : publier `dist/index.html` avec `url`, et un fichier de données (`ootp-names.js`, `ootp-names-extra.js`, `terrains-data.js`) seulement s'il a changé (le relire d'abord avec `action: read` et `path`). L'artifact est partagé « toute personne ayant le lien » : attention à la photo du trophée (voir plus bas). Dernière publication : v459.
 
 ## Intersaison en pages « télé » (v425-v428, en cours)
 
@@ -113,7 +116,7 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
 - Chiffre de mouvement du tableau en direct (v453, demande de Max) : le « ▲3 / ▼2 » à côté du nom reste affiché jusqu'au trou suivant (`ANIM.last`, remis à zéro par `ANIM.hk++` dans `startReveal` et au trou suivant du tournoi rapide) ; la surbrillance de la ligne garde ses 4 secondes.
 - Aperçu de la saison et Top 30 Prospects (v454, maquettes B → AN1 + P1 choisies par Max) : dernier chapitre de l'intersaison (`apPreviewHTML`, onglets `VIEW.apt`, action `apt`) : Ligue 1 = 10 favoris au titre avec cote ; Ligues 2 à 4 = « Qui va monter ? » selon trois analystes fictifs (quasi assurés / dans la course / négligés, votes ●●○, phrases) ; côté : champion en titre, plus jeune / plus vieux, pronostics, chiffres ; onglet Top 30 Prospects (n° 1 en vedette, mouvements, phrases des dépisteurs, diplômés). Max a refusé « À surveiller » (trop maigre). Chances calculées à graine fixe (`apOdds`, force `apStr` = niveau affiché, handicap, saison passée).
 - Liste des espoirs (v454, règles de Max) : 27 ans et moins, jamais commencé une saison en L1 avant celle-ci ; note des dépisteurs 70 % potentiel / 30 % niveau + petit bonus de jeunesse + erreur moyenne (`plBuild`). Gardée dans `S.pl[saison]` = [id, niveau, potentiel, âge] ; listes passées refaites au chargement depuis `g.oh` (drapeau `plv`). Historique › « Top Prospects » (`vPlHist`, choix de l'année `VIEW.ply`) avec « Aujourd'hui » et **gains en carrière** (demande de Max, plutôt que les victoires) et records des listes ; mention dans la Chronologie, la Biographie (`plBioHTML`) et la carte Carrière (meilleur rang). Code à la fin de `32-*.js`. v455 : années en menu déroulant avec flèches ‹ › (`plyr`, demande de Max) ; ton golfeur **simulé** est classé comme les IA (aussi dans les chances de l'aperçu), pas le golfeur manuel ; listes refaites (drapeau `plv` = 2) ; graphique « parcours dans les ligues » de la fiche dessiné à la largeur de sa colonne (`rsChartHTML(…, 620)`).
-- Sauvegarde (v456, demande de Max) : un nom de fichier écrit à la main **devient le nom par défaut** de la partie (remplace la règle v441 de la copie à part). Sur téléphone dans l'appli Claude (page intégrée), le lien de téléchargement ne fait rien : `saveFile` passe directement au texte à copier, avec un bouton « Copier la sauvegarde » (`xtcopy`) ; l'attente de la capacité de téléchargement est limitée à 2,5 s.
+- Sauvegarde (v459, demande de Max) : un nom de fichier écrit à la main **devient le nom par défaut** de la partie (remplace la règle v441 de la copie à part). Sur téléphone dans l'appli Claude (page intégrée), le lien de téléchargement ne fait rien : `saveFile` passe directement au texte à copier, avec un bouton « Copier la sauvegarde » (`xtcopy`) ; l'attente de la capacité de téléchargement est limitée à 2,5 s.
 - Les photos des golfeurs viennent de la bibliothèque de Max (dossier Graphics, `44-bibliotheque-de-photos.js`).
 
 ## Banc d'essai de Max avant publication
@@ -135,6 +138,7 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
 
 ## Terrains
 
+- **Choisir un terrain** : quand Max colle une liste de terrains pour un tournoi, utiliser le skill `choisir-terrain` (`.claude/skills/choisir-terrain/`) : toute la liste classée et présentée, selon la beauté et le plaisir.
 Mise à jour depuis Simulator Golf Tour : suivre `docs/terrains.md`. L'environnement cloud « Gsprogolfcareersim » autorise `simulatorgolftour.com`.
 
 ## Dépôts GitHub

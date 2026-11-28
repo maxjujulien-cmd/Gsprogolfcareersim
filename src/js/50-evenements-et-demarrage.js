@@ -300,7 +300,7 @@ async function act(a, el) {
     case 'golfers': go('golfers'); break;
     case 'rc': VIEW.rc = (d.v === 'C' || d.v === 'M') ? d.v : +d.v; render(); break;
     case 'hof': if (VIEW.name !== 'records') pushNav(); go('records', { rv: 'hof' }); break;
-    case 'xtcopy': { const t = VIEW.exportText || ''; const sel = () => { const x = document.getElementById('xt'); if (x) { x.focus(); x.select(); } }; try { navigator.clipboard.writeText(t).then(() => toast('Sauvegarde copiée'), () => { sel(); toast('Sélectionné : copie-le avec le menu du téléphone'); }); } catch (e) { sel(); } break; }   // v456
+    case 'xtcopy': { const t = VIEW.exportText || ''; const sel = () => { const x = document.getElementById('xt'); if (x) { x.focus(); x.select(); } }; try { navigator.clipboard.writeText(t).then(() => toast('Sauvegarde copiée'), () => { sel(); toast('Sélectionné : copie-le avec le menu du téléphone'); }); } catch (e) { sel(); } break; }   // v459
     case 'apt': { VIEW.apt = +d.v; const sy = window.scrollY; render(); window.scrollTo(0, sy); break; }   // v454
     case 'ply': { VIEW.ply = +d.v; const sy = window.scrollY; render(); window.scrollTo(0, sy); break; }
     case 'rv': if (d.v === 'alm') { go('almanac'); break; } if (VIEW.name === 'almanac') { go('records', { rv: d.v }); break; } VIEW.rv = d.v; render(); break;
@@ -414,7 +414,7 @@ async function exportSave() {
   const def = defaultSaveName(), filename = typed || def;
   const full = filename.toLowerCase().endsWith('.json') ? filename : filename + '.json';
   SAVE_PICKED = null;
-  /* v456 (demande de Max) : un nom écrit à la main devient le nom par défaut de la partie */
+  /* v459 (demande de Max) : un nom écrit à la main devient le nom par défaut de la partie */
   const keep = () => { const tb = typed ? saveBaseOf(typed) : ''; if (tb) S.saveBase = tb; else if (!S.saveBase) S.saveBase = saveBaseOf(def); VIEW.exportName = ''; persist(); if (VIEW.name === 'more') render(); };   // v441 : le nom par défaut reste celui de la partie
   const r = await saveToDir(full, json, !typed);   // v441 : le fichier principal est remplacé sans question
   if (r === 'exists') { VIEW.saveConflict = { full, alt: await freeSaveName(full), typed }; render(); setTimeout(() => { const b = document.getElementById('svconf'); if (b) b.scrollIntoView({ block: 'center' }); }, 0); return; }
@@ -506,11 +506,11 @@ async function saveFile(full, data, mime, desc, ext, okMsg) {
   }
   try {
     if (window.claude && typeof window.claude.use === 'function') {
-      const dl = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 2500))]);   // v456 : ne pas attendre 10 s quand l'appli ne répond pas
+      const dl = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 2500))]);   // v459 : ne pas attendre 10 s quand l'appli ne répond pas
       if (dl) { await dl.save({ filename: full, data }); toast(okMsg); return true; }
     }
   } catch (e) { if (e && e.code === 'declined') return true; }
-  try { if (window.self !== window.top) return false; } catch (e) { return false; }   // v456 : sur téléphone, dans l'appli Claude, le lien de téléchargement ne fait rien : on passe au texte à copier
+  try { if (window.self !== window.top) return false; } catch (e) { return false; }   // v459 : sur téléphone, dans l'appli Claude, le lien de téléchargement ne fait rien : on passe au texte à copier
   try {
     const blob = new Blob([data], { type: mime });
     const url = URL.createObjectURL(blob);
