@@ -432,7 +432,10 @@ function dirKv(op, v) {
     try { const st = DB.db.transaction('kv', op === 'get' ? 'readonly' : 'readwrite').objectStore('kv'); const r = op === 'get' ? st.get('savedir') : op === 'del' ? st.delete('savedir') : st.put(v, 'savedir'); r.onsuccess = () => res(op === 'get' ? r.result || null : true); r.onerror = () => res(null); } catch (e) { res(null); }
   }));
 }
-const canPickDir = () => { try { return typeof window.showDirectoryPicker === 'function' && window.self === window.top; } catch (e) { return false; } };   // pas dans une page int\u00e9gr\u00e9e (aper\u00e7u Claude)
+/* v460 : sur téléphone (Chrome Android propose maintenant ces boîtes), on ne les essaie plus : leur échec consommait le toucher
+   sur le bouton, et le téléchargement qui suivait était bloqué sans rien dire. Le téléphone télécharge directement, comme avant. */
+const isPhone = () => { try { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')); } catch (e) { return false; } };
+const canPickDir = () => { try { return typeof window.showDirectoryPicker === 'function' && window.self === window.top && !isPhone(); } catch (e) { return false; } };   // pas dans une page int\u00e9gr\u00e9e (aper\u00e7u Claude)
 async function pickSaveDir() {
   try {
     const d = await window.showDirectoryPicker({ id: 'igc-saves', mode: 'readwrite', startIn: SAVEDIR || 'documents' });
@@ -497,7 +500,7 @@ async function freeSaveName(full) {   // « nom.json » → « nom-1.json », «
 /* Enregistre un fichier : bo\u00eete \u00ab Enregistrer sous \u00bb (Chrome, Edge), sinon capacit\u00e9 de t\u00e9l\u00e9chargement de Claude, sinon lien direct.
    Retourne false seulement si tout a \u00e9chou\u00e9. */
 async function saveFile(full, data, mime, desc, ext, okMsg) {
-  if (typeof window.showSaveFilePicker === 'function') {
+  if (typeof window.showSaveFilePicker === 'function' && !isPhone()) {   // v460 : pas sur téléphone
     try {
       const handle = await window.showSaveFilePicker({ suggestedName: full, types: [{ description: desc, accept: { [mime]: [ext] } }] }); SAVE_PICKED = handle.name || null;
       const w = await handle.createWritable(); await w.write(data); await w.close();
