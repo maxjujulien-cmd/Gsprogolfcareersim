@@ -40,6 +40,8 @@ Ce fichier sert à mieux connaître Max d'une session à l'autre. **À la fin d'
 - Il préfère qu'on vérifie et corrige tout d'un coup plutôt qu'au cas par cas (positions de tous les terrains, v457).
 - Pour les terrains, il veut des fiches riches et détaillées (décor, histoire, trous marquants), avec le lien YouTube de l'aperçu à côté de chaque nom.
 - Pour choisir un terrain GSPro, il cherche d'abord la beauté et le plaisir : bord de mer / falaises et désert / montagne, et surtout pas trop punitif. Le prestige et la ligue ne comptent pas. Il veut toute la liste classée et présentée en détail.
+- Il ne veut qu'un seul assistant sur le jeu (pas de Codex en parallèle) pour ne pas tout mêler. Il est ouvert aux suggestions : en proposer de soi-même quand une idée aiderait vraiment. **Toujours lui annoncer clairement chaque nouvelle fonctionnalité ou amélioration intégrée** (ce qui change dans le jeu, où la trouver).
+- **Toujours répondre en français**, même après des échanges techniques (il l'a remarqué le 29 nov. 2026).
 
 ## Décisions d'équilibre à respecter (novembre 2026)
 
