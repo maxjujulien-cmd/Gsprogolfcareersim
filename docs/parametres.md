@@ -658,3 +658,4 @@ Voir les essais dans `docs/analyse-100-saisons.md` (point 2). **Rappel : dans le
 - v455 : listes des espoirs avec le golfeur simulé du joueur, menu d'années, graphique des ligues lisible dans la fiche (affichage seulement).
 - v459 : sauvegarde sur téléphone (texte à copier) et nom tapé gardé comme nom par défaut (aucun changement d'équilibre).
 - v460 : sauvegarde sur Chrome Android réparée (téléchargement direct sur téléphone).
+- v461 : grand ménage (69 pages, aucune erreur) et nouveau test automatique « ronde jouée après le chargement d'une sauvegarde » (aucun changement d'équilibre).

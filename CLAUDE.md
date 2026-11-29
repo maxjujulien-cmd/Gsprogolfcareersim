@@ -60,7 +60,7 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
 
 - `src/` contient le jeu découpé en modules (`src/js/NN-*.js`, `src/styles/`). `public/` contient les données : noms et terrains.
 - `npm run build` produit `dist/index.html` (la page de l'artifact) et `dist/IndoorGolfCareer.html` (le fichier autonome pour le PC du simulateur).
-- `npm test` vérifie l'aller-retour et le démarrage dans Chromium.
+- `npm test` vérifie l'aller-retour et le démarrage dans Chromium, et (v461) **une ronde jouée à partir d'une sauvegarde chargée** (`tests/ronde-sauvegarde.test.mjs` : 7 trous, sauvegarde, rechargement de la page, puis chaque « Valider le trou » doit ajouter un trou jusqu'au 18e ; il échoue bien si le modèle de trous n'est plus construit au chargement, comme en v418). Les tests tournent l'un après l'autre (`--test-concurrency=1`) : ils reconstruisent tous `dist/`, et en parallèle l'un lisait parfois une page à moitié écrite (c'était l'échec « mystère » des v452-v460, avec un message de rivalité resté en français dans la boîte de réception, corrigé en v461 : `newsHTML` traduit la phrase entière avant d'en faire des liens).
 - `tools/importer.mjs` réimporte une version produite ailleurs (voir le README).
 - `tools/mesure/` est le banc d'essai : `mesurer.cjs`, `analyser.cjs`, `comparer.cjs`, `carrieres.cjs`, `elite.cjs`. Le mode d'emploi est en tête de `mesurer.cjs`. La mesure standard est de 3 mondes × 30 saisons, en lançant plusieurs essais en parallèle.
 - Les réglages du jeu sont dans `DEFAULT_CFG` (`src/js/02-*.js`) et `ADV_DEF` (`src/js/41-reglages-avances.js`). Un nouveau réglage avancé demande sa traduction anglaise dans `src/js/01-langue-francais-ou-anglais.js`.
@@ -74,15 +74,15 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
 
 ## À chaque nouvelle version
 
-1. Numéro de version suivant (dernière : **v460**), noté dans les commentaires du code modifié, **et dans `GAME_V` (`src/js/02-carriere-de-golf-moteur-de.js`)** : c'est le numéro affiché en bas à gauche du jeu (v432, choix de Max).
+1. Numéro de version suivant (dernière : **v461**), noté dans les commentaires du code modifié, **et dans `GAME_V` (`src/js/02-carriere-de-golf-moteur-de.js`)** : c'est le numéro affiché en bas à gauche du jeu (v432, choix de Max).
 2. **Vérifications en trois niveaux** (décision de Max, 27 novembre 2026 : les vérifications répétées coûtaient trop de temps et de données) :
    - **Toujours** (moins d'une minute) : `npm run build`, puis `npm test` **une seule fois** (aller-retour, démarrage, et un seul passage du test anglais).
    - **Seulement quand c'est pertinent** : **une seule** capture 1920 × 1080 pour un changement visible ; le test anglais relancé plusieurs fois seulement après un gros ajout de textes (nouvelle page) ; une ronde jouée depuis une sauvegarde chargée seulement si le changement touche au chargement des parties ou au déroulement d'une ronde ; le banc d'essai seulement pour un changement d'équilibre.
-   - **Grand ménage, de temps en temps** (avant de publier le jeu, ou toutes les 5 à 10 versions) : visite complète du jeu en anglais sur de grosses parties, une ronde jouée de bout en bout, captures de toutes les pages refaites, et vérification qu'aucun appel de fonction n'a disparu du code. Dernier grand ménage : v431.
+   - **Grand ménage, de temps en temps** (avant de publier le jeu, ou toutes les 5 à 10 versions) : visite complète du jeu en anglais sur de grosses parties, une ronde jouée de bout en bout, captures de toutes les pages refaites, et vérification qu'aucun appel de fonction n'a disparu du code. Dernier grand ménage : v461 (69 pages visitées sur une partie de 51 saisons : aucune erreur, aucun texte français ; aucun appel de fonction perdu : les 33 fonctions jamais appelées sont des démarrages automatiques ou des restes d'avant la v416).
 3. Mettre à jour `docs/parametres.md` (et le README si besoin).
 4. **Commit et push sur GitHub, toujours, à la fin de chaque changement.** Ne jamais laisser une version seulement dans l'artifact ou dans un fichier envoyé.
 5. Envoyer à Max le fichier autonome `IndoorGolfCareer-vNNN.html`.
-6. **Republier l'artifact « Indoor Golf Career »** (https://claude.ai/artifact/NijQgQmv7xLd7eQfKQ73vB) **à chaque nouvelle version** (décision de Max, 27 novembre 2026) : publier `dist/index.html` avec `url`, et un fichier de données (`ootp-names.js`, `ootp-names-extra.js`, `terrains-data.js`) seulement s'il a changé (le relire d'abord avec `action: read` et `path`). L'artifact est partagé « toute personne ayant le lien » : attention à la photo du trophée (voir plus bas). Dernière publication : v460.
+6. **Republier l'artifact « Indoor Golf Career »** (https://claude.ai/artifact/NijQgQmv7xLd7eQfKQ73vB) **à chaque nouvelle version** (décision de Max, 27 novembre 2026) : publier `dist/index.html` avec `url`, et un fichier de données (`ootp-names.js`, `ootp-names-extra.js`, `terrains-data.js`) seulement s'il a changé (le relire d'abord avec `action: read` et `path`). L'artifact est partagé « toute personne ayant le lien » : attention à la photo du trophée (voir plus bas). Dernière publication : v461.
 
 ## Intersaison en pages « télé » (v425-v428, en cours)
 
@@ -135,7 +135,7 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
 
 - **Tournois à 4 rondes, coupure après 36 trous (comme le PGA Tour)** : gros chantier (environ 200 endroits dans 28 modules supposent au plus 2 rondes ; format des résultats sauvegardés à agrandir sans casser les parties ; équilibre et défis à remesurer). Deux options présentées le 26 novembre 2026 : A. choix 1, 2 ou 4 rondes à la création d'une carrière ; B. 4 rondes seulement pour les majeurs et la Finale (recommandée). Rappel : Max joue ses rondes sur GSPro, donc 4 rondes = deux fois plus de temps de jeu.
 - **Réalisme** (aucune n'a inspiré Max pour l'instant) : tirage matin / après-midi, terrains fétiches, blessures passagères, chantier de swing, invitations, météo suivie entre les rondes, décalage horaire, préparation du parcours (greens et fermeté GSPro), dépenses et commanditaires, calendrier géographique, Tournoi des champions, Coupe des Nations.
-- **Solidité** : test automatique d'une ronde jouée à partir d'une sauvegarde ; alléger les sauvegardes de très longues parties (plus de 30 Mo à 100 saisons) ; suite de l'intersaison en style télé (« Talents et tempéraments » et les suivants).
+- **Solidité** : alléger les sauvegardes de très longues parties (plus de 30 Mo à 100 saisons) ; suite de l'intersaison en style télé (« Talents et tempéraments » et les suivants).
 - Constat du 24 novembre 2026 (rondes 1 et 2 très différentes) : surtout le vent tiré indépendamment à chaque ronde et la chance de la ronde 1 qui ne se répète pas ; pas d'excès d'extrêmes. Max a jugé que « ça fait du sens » : rien changé.
 
 ## Terrains

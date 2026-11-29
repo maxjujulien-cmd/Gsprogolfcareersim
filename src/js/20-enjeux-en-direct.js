@@ -153,6 +153,7 @@ function roundBlock(k) {
 
 /* ---- Nouvelles : rend cliquables les noms de golfeurs mentionn\u00e9s ---- */
 function newsHTML(text, ids) {
+  try { if (LANG === 'en' && typeof trText === 'function') { const t2 = trText(text); if (t2) text = t2; } } catch (e) { }   // v461 : traduire la phrase entière avant d'en faire des liens (sinon les morceaux restent en français)
   const pairs = (ids || []).filter(id => id != null && id !== 0).map(id => ({ id, name: nameOf(id) })).filter(p => p.name);
   if (!pairs.length) return esc(text);
   pairs.sort((a, b) => b.name.length - a.name.length);
