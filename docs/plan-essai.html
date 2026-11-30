@@ -536,7 +536,7 @@ $('#saveState').textContent = 'Tes notes s’enregistrent dans ce navigateur.';
   db.collection('mods').onSnapshot(snap => {
     if (snap.metadata.fromCache && snap.empty) return;
     const seen = new Set();
-    snap.docs.forEach(d => { seen.add(d.id); if (mbusy[d.id]) return; const x = d.data() || {}; if (typeof x.p !== 'string' || typeof x.t !== 'string') return; MODS[d.id] = { p: x.p, t: x.t, o: +x.o || 0, af: !!x.af, fait: !!(x.fait || x.dem), ver: !!x.ver, vd: typeof x.vd === 'string' ? x.vd : '', img: Array.isArray(x.img) ? x.img.filter(v => typeof v === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(v)) : [] }; });
+    snap.docs.forEach(d => { seen.add(d.id); if (mbusy[d.id]) return; const x = d.data() || {}; if (typeof x.p !== 'string' || typeof x.t !== 'string') return; MODS[d.id] = { p: x.p, t: x.t, o: +x.o || 0, af: !!x.af, fait: !!(x.fait || x.dem), ver: !!x.ver, vd: typeof x.vd === 'string' && x.vd ? x.vd : x.ver && typeof x.at === 'string' ? x.at : '', img: Array.isArray(x.img) ? x.img.filter(v => typeof v === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(v)) : [] }; });
     if (!snap.metadata.fromCache) Object.keys(MODS).forEach(k => { if (!seen.has(k) && !mbusy[k]) delete MODS[k]; });
     lsmSave(); paint();
   }, () => { });
