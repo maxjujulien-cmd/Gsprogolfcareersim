@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Liste des tests Indoor Golf Career</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,6 +117,20 @@ li.it.flash,.divers.flash{animation:flash 1.6s ease-out}
 .mod .clip{margin-left:auto}
 .mod .mt{flex:1 1 100%;order:10;padding:2px 2px 4px}
 .mod .shots{flex:1 1 100%;order:11}
+/* v461 : onglet Archives (demande de Max) : les modifications vérifiées quittent la liste */
+.vtabs{display:flex;gap:6px;border-bottom:2px solid var(--line)}
+.vtabs button{font:700 15px var(--f-body);color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 14px;cursor:pointer}
+.vtabs button.on{color:var(--ink);border-bottom-color:var(--green)}.vtabs button b{font:500 12px var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px}
+.vtabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.arch h2{margin:0;font:800 20px/1.2 var(--f-disp)}.arch>p{margin:0;color:var(--mute);font-size:14px}
+.ag{border-top:1px solid var(--line);padding-top:10px}.ag h3{margin:0 0 6px;font:700 15px var(--f-body);display:flex;gap:8px;align-items:baseline}.ag h3 span{font:500 12px var(--f-mono);color:var(--mute)}
+.ag ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ag li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--mute);border-radius:8px;padding:7px 10px}
+.ag li .tx{font-size:14px;min-width:0}.ag li .dt{font:500 12px var(--f-mono);color:var(--mute)}
+.ag li label{grid-row:1/3;grid-column:2;display:inline-flex;align-items:center;gap:5px;font:600 11px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.ag li label input{width:16px;height:16px;accent-color:var(--green);margin:0}
+.ag .shots{grid-column:1/-1}.arch .none{color:var(--mute);font-size:14px;margin:0}
 </style>
 
 <div class="wrap">
@@ -133,6 +148,9 @@ li.it.flash,.divers.flash{animation:flash 1.6s ease-out}
       <span class="save" id="saveState">Chargement de tes notes…</span>
     </div>
   </header>
+
+  <nav class="vtabs" role="tablist" aria-label="Affichage"><button type="button" role="tab" id="tabList" aria-selected="true" class="on">Liste</button><button type="button" role="tab" id="tabArch" aria-selected="false">Archives <b id="archN">0</b></button></nav>
+  <section class="arch" id="arch" hidden aria-label="Archives"><h2>Archives</h2><p>Les modifications vérifiées, rangées par point. Décoche « Vérifié » pour remettre un élément dans la liste.</p><div id="archList"></div></section>
 
   <section class="track" id="track" aria-label="Suivi des modifications">
     <div class="todo"><h2>À faire <b id="tTodoN">0</b></h2><ul id="tTodo"></ul></div>
@@ -323,7 +341,7 @@ function paint() {
   });
   STEPS.forEach((s, k) => { const n = s.items.filter(i => (STATE[i[0]] || {}).v).length; $('#cnt' + k).textContent = n + ' / ' + s.items.length; document.querySelector('section[data-k="' + k + '"]').hidden = onlyTodo && s.items.every(i => document.getElementById('it-' + i[0]).hidden); });
   paintMods('divers');
-  paintTrack();
+  paintTrack(); paintArch();
   const M = Object.values(MODS); $('#mTodo').textContent = M.filter(m => m.af && !m.fait && !m.ver).length; $('#mDem').textContent = M.filter(m => m.fait && !m.ver).length; $('#mVer').textContent = M.filter(m => m.ver).length;
   $('#nDone').textContent = done; $('#nAll').textContent = ALL.length; $('#nAime').textContent = a; $('#nBof').textContent = b; $('#nChg').textContent = c;
   const pct = Math.round(done / ALL.length * 100); $('#barfill').style.width = pct + '%'; document.querySelector('.bar').setAttribute('aria-valuenow', String(pct));
@@ -343,7 +361,7 @@ async function write(id) {
 /* liste de modifications : un document par modification (collection « mods ») */
 function paintMods(pid) {
   const ul = document.getElementById('ml-' + pid); if (!ul) return;
-  const list = Object.entries(MODS).filter(([, m]) => m.p === pid).sort((a, b) => (a[1].o || 0) - (b[1].o || 0));
+  const list = Object.entries(MODS).filter(([, m]) => m.p === pid && !m.ver).sort((a, b) => (a[1].o || 0) - (b[1].o || 0));
   const keep = new Set(list.map(x => x[0]));
   ul.querySelectorAll('li.mod').forEach(li => { if (!keep.has(li.dataset.m)) li.remove(); });
   list.forEach(([mid, m], i) => {
@@ -402,7 +420,7 @@ async function writeMod(mid) {
   if (!db) return;
   if (mbusy[mid]) { magain[mid] = true; return; }
   mbusy[mid] = true; $('#saveState').textContent = 'Enregistrement…';
-  try { const m = MODS[mid]; if (m) await db.doc('mods/' + mid).set({ p: m.p, t: m.t, o: m.o, af: !!m.af, fait: !!m.fait, ver: !!m.ver, img: (m.img || []).slice(0, 12), at: new Date().toISOString() }); else await db.doc('mods/' + mid).delete(); $('#saveState').textContent = 'Enregistré'; }
+  try { const m = MODS[mid]; if (m) await db.doc('mods/' + mid).set({ p: m.p, t: m.t, o: m.o, af: !!m.af, fait: !!m.fait, ver: !!m.ver, vd: m.vd || '', img: (m.img || []).slice(0, 12), at: new Date().toISOString() }); else await db.doc('mods/' + mid).delete(); $('#saveState').textContent = 'Enregistré'; }
   catch (e) { $('#saveState').textContent = e && e.code === 'quota_exceeded' ? 'Stockage plein : ta liste reste dans ce navigateur.' : 'Pas enregistré en ligne pour l’instant : ta liste reste dans ce navigateur.'; }
   mbusy[mid] = false; if (magain[mid]) { magain[mid] = false; writeMod(mid); }
 }
@@ -432,8 +450,8 @@ document.addEventListener('paste', e => {
 });
 function addFromInput(pid) { const ai = document.getElementById('a-' + pid); if (ai && addMod(pid, ai.value)) { ai.value = ''; ai.focus(); } }
 document.addEventListener('change', e => { const mv = e.target.closest('select[data-mv]'); if (mv) { const m = MODS[mv.dataset.mv], to = mv.value; if (m && to && to !== m.p) { m.p = to; m.o = Date.now(); paint(); writeMod(mv.dataset.mv); $('#saveState').textContent = 'Déplacé vers « ' + (PNAME[to] || to) + ' »'; } else mv.value = ''; } });
-document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; const t = document.getElementById('it-' + g.dataset.go); if (!t) return; if (onlyTodo && t.hidden) { onlyTodo = false; $('#onlyTodo').hidden = false; $('#showAll').hidden = true; paint(); } t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
-document.addEventListener('change', e => { const c = e.target.closest('[data-ck]'); if (!c) return; const m = MODS[c.dataset.m]; if (!m) return; m[c.dataset.ck] = c.checked; paint(); writeMod(c.dataset.m); });
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; if (ARCH) setTab(false); const t = document.getElementById('it-' + g.dataset.go); if (!t) return; if (onlyTodo && t.hidden) { onlyTodo = false; $('#onlyTodo').hidden = false; $('#showAll').hidden = true; paint(); } t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
+document.addEventListener('change', e => { const c = e.target.closest('[data-ck]'); if (!c) return; const m = MODS[c.dataset.m]; if (!m) return; m[c.dataset.ck] = c.checked; if (c.dataset.ck === 'ver') m.vd = c.checked ? new Date().toISOString() : ''; paint(); writeMod(c.dataset.m); });
 document.addEventListener('keydown', e => {
   const ai = e.target.closest && e.target.closest('input[data-add]'); if (ai && e.key === 'Enter') { e.preventDefault(); addFromInput(ai.dataset.add); return; }
   const tx = e.target.closest && e.target.closest('[data-mt]'); if (tx && e.key === 'Enter') { e.preventDefault(); tx.blur(); }
@@ -469,6 +487,31 @@ document.addEventListener('input', e => { const ta = e.target.closest('textarea[
 document.addEventListener('focusout', e => { const ta = e.target.closest && e.target.closest('textarea[data-id]'); if (ta && timers[ta.dataset.id]) { clearTimeout(timers[ta.dataset.id]); write(ta.dataset.id); } });
 
 (async () => { try { assets = window.claude && window.claude.use ? await window.claude.use('assets') : null; } catch (e) { assets = null; } if (assets) { document.querySelectorAll('.clip').forEach(c => { c.hidden = false; }); } else { const h = document.getElementById('shotHow'); if (h) h.querySelector('span').textContent = 'Si quelque chose cloche, fais une capture et envoie-la à Claude dans la conversation.'; } })();
+/* v461 : archives (demande de Max) : les modifications vérifiées quittent la liste de travail et vont dans l'onglet Archives */
+let ARCH = false;
+const LVIEW = () => [document.getElementById('track'), document.querySelector('.how'), document.getElementById('it-divers'), document.getElementById('steps'), document.querySelector('.tools')];
+function setTab(arch) { ARCH = arch; $('#arch').hidden = !arch; LVIEW().forEach(e => { if (e) e.hidden = arch; }); $('#tabList').classList.toggle('on', !arch); $('#tabArch').classList.toggle('on', arch); $('#tabList').setAttribute('aria-selected', String(!arch)); $('#tabArch').setAttribute('aria-selected', String(arch)); if (!arch) paint(); window.scrollTo(0, 0); }
+const fmtD = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : 'vérifié le ' + d.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }); };
+function paintArch() {
+  const ver = Object.entries(MODS).filter(([, m]) => m.ver); $('#archN').textContent = ver.length;
+  const box = $('#archList'); if (!box) return; box.textContent = '';
+  if (!ver.length) { box.appendChild(el('p', 'none', 'Aucune modification vérifiée pour l’instant.')); return; }
+  const order = ['divers'].concat(ALL);
+  order.forEach(pid => {
+    const list = ver.filter(([, m]) => m.p === pid).sort((a, b) => (b[1].vd || '').localeCompare(a[1].vd || '') || (b[1].o || 0) - (a[1].o || 0)); if (!list.length) return;
+    const g = el('div', 'ag'); const h = el('h3'); const go = el('button', 'go', PNAME[pid] || pid); go.type = 'button'; go.dataset.go = pid; go.style.cssText = 'border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px'; h.append(go, el('span', null, String(list.length))); g.appendChild(h);
+    const ul = el('ul');
+    list.forEach(([mid, m]) => {
+      const li = el('li'); li.appendChild(el('div', 'tx', m.t)); li.appendChild(el('div', 'dt', fmtD(m.vd)));
+      const lb = el('label'); const c = el('input'); c.type = 'checkbox'; c.dataset.ck = 'ver'; c.dataset.m = mid; c.checked = true; c.setAttribute('aria-label', 'Vérifié : ' + m.t); lb.append(c, el('span', null, 'Vérifié')); li.appendChild(lb);
+      if ((m.img || []).length) { const sh = el('div', 'shots'); m.img.forEach(aid => { const d = el('div', 'shot'); const a = el('a'); a.href = '/_blob/' + aid; a.target = '_blank'; a.rel = 'noopener'; const im = el('img'); im.src = '/_blob/' + aid; im.alt = 'Capture jointe'; im.loading = 'lazy'; a.appendChild(im); d.appendChild(a); sh.appendChild(d); }); li.appendChild(sh); }
+      ul.appendChild(li);
+    });
+    g.appendChild(ul); box.appendChild(g);
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest('#tabList')) setTab(false); else if (e.target.closest('#tabArch')) setTab(true); });
+
 build();
 Object.assign(STATE, lsLoad()); Object.assign(MODS, lsmLoad()); paint();
 (async () => {
@@ -493,9 +536,11 @@ $('#saveState').textContent = 'Tes notes s’enregistrent dans ce navigateur.';
   db.collection('mods').onSnapshot(snap => {
     if (snap.metadata.fromCache && snap.empty) return;
     const seen = new Set();
-    snap.docs.forEach(d => { seen.add(d.id); if (mbusy[d.id]) return; const x = d.data() || {}; if (typeof x.p !== 'string' || typeof x.t !== 'string') return; MODS[d.id] = { p: x.p, t: x.t, o: +x.o || 0, af: !!x.af, fait: !!(x.fait || x.dem), ver: !!x.ver, img: Array.isArray(x.img) ? x.img.filter(v => typeof v === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(v)) : [] }; });
+    snap.docs.forEach(d => { seen.add(d.id); if (mbusy[d.id]) return; const x = d.data() || {}; if (typeof x.p !== 'string' || typeof x.t !== 'string') return; MODS[d.id] = { p: x.p, t: x.t, o: +x.o || 0, af: !!x.af, fait: !!(x.fait || x.dem), ver: !!x.ver, vd: typeof x.vd === 'string' ? x.vd : '', img: Array.isArray(x.img) ? x.img.filter(v => typeof v === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(v)) : [] }; });
     if (!snap.metadata.fromCache) Object.keys(MODS).forEach(k => { if (!seen.has(k) && !mbusy[k]) delete MODS[k]; });
     lsmSave(); paint();
   }, () => { });
 })();
 </script>
+
+</body></html>
