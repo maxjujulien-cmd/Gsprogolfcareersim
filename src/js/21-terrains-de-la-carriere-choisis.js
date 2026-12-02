@@ -180,7 +180,7 @@ function vPlay() {
   if (k === 0 && preTeeOn(c)) return vPreTee();
   if (VIEW.val == null) VIEW.val = par;
   const rows = liveRows(k), me = rows.find(r => r.id === 0), rw = c.r === 0 ? c.wind : c.wind2;
-  let h = '<div class="top"><div><div class="ctx">' + esc(c.name) + (S.one ? ' \u00b7 ronde unique' : ' \u00b7 ronde ' + (c.r + 1)) + '</div>' + roundMeta(c) + '</div>' + teeLinks() + '</div>';
+  let h = roundCard(c, S.one ? 'ronde unique' : 'ronde ' + (c.r + 1));
   h += '<div class="hole"><div class="lbl">Trou ' + (k + 1) + ' sur 18</div><div class="par"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M7 4l12 4.5L7 13z" fill="currentColor"/></svg>Par ' + par + '</div>' +
     '<div class="stepper"><button class="pm" data-a="dec" aria-label="Moins un coup">\u2212</button><div class="val" id="val" aria-live="polite">' + VIEW.val + '</div><button class="pm" data-a="inc" aria-label="Plus un coup">+</button></div>' +
     '<div class="verdict" id="verdict">' + verdictFor(VIEW.val - par, VIEW.val) + '</div></div>';
@@ -206,6 +206,21 @@ function vPlay() {
 /* ---- v217 : départs décalés ---- */
 function teeLinks() { return '<span class="tlinks">' + (teeCur(S.cur) ? '<a href="#" data-a="teesv" class="sans">D\u00e9parts</a>' : '') + '<a href="#" data-a="quit" class="sans">Quitter</a></span>'; }
 /* v311 : fiche du terrain pour la ronde en cours (tee, distance, CR/slope, drapeau, vent) sous le nom du terrain */
+/* v462 (option C choisie par Max) : la carte du terrain en haut de la ronde, façon carte de pointage : bandeau vert
+   (nom du terrain, ronde, boutons Départs et Quitter), puis une rangée claire Tee · Verges · Rating · Slope · Drapeau · Vent. */
+const TEE_DOT = { black: '#1d1d1d', blue: '#2f6fd6', white: '#f2f2f2', yellow: '#e8c22c', red: '#d64545', green: '#2e9b57', gold: '#c9a24a', silver: '#b9c0c6', orange: '#e8812c', purple: '#7b4bc4' };
+function roundCard(c, lbl) {
+  const r2 = c.r === 1 && !S.one, pin = r2 ? c.pin2 : c.pin, wind = r2 ? c.wind2 : c.wind, cells = [];
+  if (c.tee != null) cells.push(['Tee', '<i class="rcdot" style="background:' + (TEE_DOT[String(c.tee).toLowerCase()] || '#8a949c') + '"></i><span class="notr">' + esc(c.tee) + '</span>']);
+  if (c.dist) cells.push(['Verges', fmtDist(c.dist)]);
+  if (c.cr != null) cells.push(['Rating', LANG === 'en' ? c.cr.toFixed(1) : c.cr.toFixed(1).replace('.', ',')]);
+  if (c.slope != null) cells.push(['Slope', String(c.slope)]);
+  if (pin && PIN_LABELS[pin]) cells.push(['Drapeau', PIN_LABELS[pin]]);
+  if (wind) cells.push(['Vent', WIND_LABELS[wind]]);
+  const btn = (a, ico, t, cl) => '<a href="#" data-a="' + a + '" class="rcbtn' + (cl ? ' ' + cl : '') + '"><span aria-hidden="true">' + ico + '</span> <span>' + t + '</span></a>';
+  return '<div class="top rcard"><div class="rchd"><div class="rcnm"><b class="notr">' + esc(c.name) + '</b><span>' + lbl + '</span></div><div class="rcbtns">' + (teeCur(S.cur) ? btn('teesv', '⏱', 'Départs') : '') + btn('quit', '✕', 'Quitter', 'q') + '</div></div>' +
+    (cells.length ? '<div class="rcrow" style="--n:' + cells.length + '">' + cells.map(([k, v]) => '<div><span>' + k + '</span><b>' + v + '</b></div>').join('') + '</div>' : '') + '</div>';
+}
 function roundMeta(c) {
   if (!c) return '';
   const r2 = c.r === 1 && !S.one, pin = r2 ? c.pin2 : c.pin, wind = r2 ? c.wind2 : c.wind, B = [];
@@ -363,7 +378,7 @@ function vPreTee() {
   const c = S.cur, tr = teeCur(c), rows = liveRows(0), rw = c.r === 0 ? c.wind : c.wind2, me = teeGrp(tr, 0);
   const on = rows.filter(r => r.n > 0 && r.n < 18).length, fin = rows.filter(r => r.n >= 18).length, lead = c.r === 1 ? rows[0] : rows.filter(r => r.n > 0)[0];
   const left = Math.max(0, Math.ceil((tr.anc - c.pw) * TEE.HOLE - 1e-6));
-  let h = '<div class="top"><div><div class="ctx">' + esc(c.name) + ' · ' + teeRoundLbl(c) + '</div>' + roundMeta(c) + '</div>' + teeLinks() + '</div>';
+  let h = roundCard(c, teeRoundLbl(c));
   const noMe = me < 0, lastG = teeNG(tr) - 1;
   h += '<div class="block hero"><div class="ctx">' + (noMe ? 'Avant le départ du dernier groupe' : S.mode === 'sim' ? 'Avant le départ de ton golfeur' : 'Avant ton départ') + '</div><div class="big">' + teeClock(c.pw) + '</div><p class="mute" style="margin:6px 0 0"><span>' + (noMe ? 'Dernier départ : ' + teeTime(lastG) + ' (groupe ' + (lastG + 1) + ')' : 'Ton départ : ' + teeTime(me) + ' (groupe ' + (me + 1) + ')') + '</span> · <span>dans ' + (left >= 60 ? Math.floor(left / 60) + ' h ' + String(left % 60).padStart(2, '0') : left + ' min') + '</span></p></div>';
   h += '<div class="block" style="padding:10px 14px"><b>' + (on + fin ? on + ' golfeur' + (on > 1 ? 's' : '') + ' sur le terrain' + (fin ? ' · ' + fin + ' terminé' + (fin > 1 ? 's' : '') : '') : 'Personne n’est encore parti') + '</b>' + (lead ? '<p class="small mute" style="margin:2px 0 0">En tête : ' + esc(nameOf(lead.id)) + ' (' + fmt(lead.tot) + ', ' + (lead.n >= 18 ? 'terminé' : !lead.n ? 'pas encore parti' : lead.n + ' trou' + (lead.n > 1 ? 's' : '')) + ').</p>' : '') + '</div>';
@@ -389,7 +404,7 @@ function preTeeAdv(all, to) {
 function vWait() {
   const c = S.cur, rows = liveRows(18), me = rows.find(r => r.id === 0), left = rows.filter(r => r.n < 18), sim = teeSim(c), rw = c.r === 0 ? c.wind : c.wind2;
   const today = me ? relTo(myHoles(c), c.pars, 18) : null, low = left.length ? Math.min.apply(null, left.map(r => r.n)) : 18, lastG = left.length ? Math.max.apply(null, left.map(r => r.g)) : 0;
-  let h = '<div class="top"><div><div class="ctx">' + esc(c.name) + ' \u00b7 ' + teeRoundLbl(c) + '</div>' + roundMeta(c) + '</div>' + teeLinks() + '</div>';
+  let h = roundCard(c, teeRoundLbl(c));
   if (me) h += '<div class="block hero"><div class="ctx">' + (S.mode === 'sim' ? 'Ronde de ton golfeur termin\u00e9e' : 'Ta ronde est termin\u00e9e') + '</div><div class="big ' + cls(today) + '">' + fmt(today) + '</div><p class="mute" style="margin:6px 0 0"><span>' + posLbl(me) + ' au classement</span>' + (c.r === 1 ? ' \u00b7 <span>total ' + fmt(me.tot) + '</span>' : '') + ' \u00b7 <span>' + sum(myHoles(c)) + ' coups</span></p></div>';
   if (!left.length) {   // v391 : tout le monde a terminé ; on reste ici jusqu'à ce que le joueur passe à la suite
     const cutNext = c.r === 0 && !S.one, P = c.po, poDone = P && P.w != null;
@@ -420,7 +435,7 @@ function vSpec() {
   if (!S.cur.k2 && preTeeOn(S.cur)) return vPreTee();
   const c = S.cur, k = c.k2, par = c.pars[k], rows = liveRows(k), lead = rows[0], me = rows.find(r => r.id === 0), rw = c.r === 0 ? c.wind : c.wind2;
   const roundLbl = S.one ? 'ronde simul\u00e9e' : c.r === 0 ? 'ronde 1 simul\u00e9e' : 'ronde 2 simul\u00e9e';
-  let h = '<div class="top"><div><div class="ctx">' + esc(c.name) + ' \u00b7 ' + roundLbl + '</div>' + roundMeta(c) + '</div>' + teeLinks() + '</div>';
+  let h = roundCard(c, roundLbl);
   h += '<div class="hole"><div class="lbl">' + (teeCur(c) && teeCur(c).o.indexOf(0) < 0 ? 'Dernier groupe \u00b7 trou ' + (k + 1) : 'Trou ' + (k + 1) + ' sur 18') + '</div><div class="par"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M7 4l12 4.5L7 13z" fill="currentColor"/></svg>Par ' + par + '</div></div>';
   h += '<button class="btn" data-a="simhole" style="margin-top:14px">Simuler le trou ' + (k + 1) + '</button>';
   h += '<button class="btn sec sm" data-a="finish" style="width:100%;margin-top:4px">Simuler le reste de la ronde</button>' + teeJumpHTML(c, teeCur(c));

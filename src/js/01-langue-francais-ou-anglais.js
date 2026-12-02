@@ -1495,3 +1495,5 @@ Object.assign(I18N_EN, { 'Copier la sauvegarde': 'Copy the save', 'Pour la repre
 Object.assign(I18N_EN, { 'Le téléchargement direct n’a pas fonctionné ici. Copie ce texte à la place :': 'Direct download didn’t work here. Copy this text instead:' });   // v459
 Object.assign(I18N_EN, { 'Sauvegarde (texte)': 'Save (text)' });
 Object.assign(I18N_EN, { 'Une boîte « Enregistrer sous » s’ouvre : tu y choisis aussi le dossier.': 'A “Save as” window opens: you also choose the folder there.' });   // v459
+Object.assign(I18N_EN, { 'fin de ta ronde': 'end of your round' });   // v462
+I18N_RX.push([/^(.+) · trou (\d+) de ton groupe$/, '$1 · your group on hole $2'], [/^(.+) · fin de ta ronde$/, '$1 · end of your round']);

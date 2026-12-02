@@ -337,7 +337,8 @@ function teeJumpHTML(c, tr) {
     G.forEach((ids, g) => { const t = st[ids[0]]; if (t == null || t <= c.pw + 1e-6 || t > tr.anc + 1e-6) return;
       opts.push(['t:' + t, teeTime(g) + ' · groupe ' + (g + 1) + ' · ' + ids.map(id => id === 0 ? nameOf(0) : shortNm(nameOf(id))).join(', ')]); });
   } else if (teeSim(c) && c.k2 < 18) {
-    const tr2 = tr; for (let k = c.k2 + 1; k <= 18; k++) opts.push(['h:' + k, (tr2 ? teeClock(tr2.anc + k) + ' · ' : '') + (k === 18 ? 'fin de la ronde' : 'trou ' + (k + 1) + ' du dernier groupe')]);
+    const tr2 = tr, mine = !!(tr2 && tr2.o && tr2.o.includes(0));   // v462 : le repère est ton groupe quand ton golfeur joue (sinon le dernier groupe)
+    for (let k = c.k2 + 1; k <= 18; k++) opts.push(['h:' + k, (tr2 ? teeClock(tr2.anc + k) + ' · ' : '') + (k === 18 ? (mine ? 'fin de ta ronde' : 'fin de la ronde') : 'trou ' + (k + 1) + (mine ? ' de ton groupe' : ' du dernier groupe'))]);
   }
   if (!opts.length) return '';
   return '<label for="tejump" class="small mute" style="display:block;margin:10px 0 4px">Aller directement à…</label><select id="tejump" data-c="tejump"><option value="">' + (tr && preTeeOn(c) ? 'Choisir une heure de départ…' : 'Choisir un moment…') + '</option>' + opts.map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join('') + '</select>';
