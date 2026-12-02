@@ -7,6 +7,7 @@
 let LANG = 'en';   // v431 : le jeu est toujours en anglais (choix de Max) ; le français reste la langue du code source, traduite à l'affichage
 const I18N_EN = {};
 const I18N_RX = [];
+I18N_RX.push([/^−([\d.,]+) coup à 950$/, '−$1 stroke at 950']);   // v463 : réglage avancé « Avance des meilleurs »
 I18N_RX.push([/^(.+) · trou (\d+) du dernier groupe$/, '$1 · final group on hole $2']);
 Object.assign(I18N_EN, { 'Tu fermes la marche : aucun groupe ne part apr\u00e8s toi.': 'You close it out: no group tees off after you.' });
 I18N_RX.push([/^2 groupes aux (\d+) minutes, du trou 1$/, '2 groups every $1 minutes, off hole 1']);

@@ -60,7 +60,8 @@ function rcPerfHTML(s, list) {
   return h + (notes.length ? '<p class="small rcnotes">' + notes.join('<br>') + '</p>' : '');
 }
 function vRookieClass() {
-  const s = VIEW.s, rin = !!rcEntry(s), ids = rcPres(s), arch = s < S.season - 1, PL = S.hist[s] && S.hist[s].end && S.hist[s].end.rc;
+  /* v463 : saison par défaut si la page s'ouvre sans saison */
+  const s = VIEW.s != null && !isNaN(VIEW.s) ? VIEW.s : S.season - 1, rin = !!rcEntry(s), ids = rcPres(s), arch = s < S.season - 1, PL = S.hist[s] && S.hist[s].end && S.hist[s].end.rc;
   const known = ids.map(id => S.G[id] || (S.old && S.old[id] ? Object.assign({ id, gone: 1 }, S.old[id]) : null)).filter(Boolean);
   const P0 = g => g.rc && g.rc.s === s ? g.rc.p0 : g.p;
   const O0 = g => { if (g.rc && g.rc.s === s && g.rc.o0 != null) return g.rc.o0; const h = g.oh && (g.oh.find(x => x[0] === s) || g.oh.find(x => x[0] === s + 1)); return h ? h[1] : arch ? null : g.o; };   // v339 : niveau à l'arrivée

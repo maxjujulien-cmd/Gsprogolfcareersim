@@ -98,10 +98,10 @@ function ficheHTML(lg) {
   const W = rows[0], wid = W[0], wt = W[2] + (W[3] || 0), sec = rows[1], gap = sec && !lg.playoff ? (sec[2] + (sec[3] || 0)) - wt : 0;
   const purse = Object.values(pay).reduce((a, b) => a + b, 0);
   const lnk = id => '<a data-a="golfer" data-id="' + id + '">' + esc(nameOf(id)) + '</a>';
-  const low = (key, list) => { const v = Math.min.apply(null, list.map(r => r[key])), who = list.filter(r => r[key] === v); return { v, who }; };
+  const low = (key, list) => { list = list.filter(r => typeof r[key] === 'number'); if (!list.length) return null; const v = Math.min.apply(null, list.map(r => r[key])), who = list.filter(r => r[key] === v); return { v, who }; };   // v463 : une ligne sans score (tournoi non joué) faisait planter la fiche
   const L1 = low(2, rows), L2 = made.length && !lg.one ? low(3, made) : null;
   const mv = made.map(r => ({ id: r[0], d: r1p[r[0]] - r[1], from: r1p[r[0]], to: r[1] })).filter(m => m.d > 0).sort((a, b) => b.d - a.d).slice(0, 3);
-  const lowRow = (k, L) => '<div class="bl"><em>' + k + '</em>' + flagOf(L.who[0][0], 18) + '<span>' + lnk(L.who[0][0]) + (L.who.length > 1 ? ' <small>+' + (L.who.length - 1) + '</small>' : '') + '</span><b class="red">' + fmt(L.v) + '</b></div>';
+  const lowRow = (k, L) => !L ? '' : '<div class="bl"><em>' + k + '</em>' + flagOf(L.who[0][0], 18) + '<span>' + lnk(L.who[0][0]) + (L.who.length > 1 ? ' <small>+' + (L.who.length - 1) + '</small>' : '') + '</span><b class="red">' + fmt(L.v) + '</b></div>';
   let h = '<aside class="tfiche"><div class="bh">Fiche du tournoi</div>' +
     '<div class="bw">' + flagOf(wid, 40) + '<div style="min-width:0"><div class="bn">' + lnk(wid) + '</div><div class="bs">' + fmt(wt) + (pay[wid] ? ' · ' + fmtMoney(pay[wid]) : '') + '</div></div><div class="cup">' + ico('trophy') + '</div></div>' +
     '<div class="bgrid"><div><span>' + (lg.fin ? 'Coupure' : lg.one ? 'Ligne de paye' : 'Coupure') + '</span><b>' + (lg.fin ? 'Aucune' : fmt(lg.cut)) + '</b></div><div><span>' + (lg.fin ? 'Golfeurs' : lg.one ? 'Payés' : 'Qualifiés') + '</span><b>' + made.length + '<small>/' + rows.length + '</small></b></div><div><span>Bourse</span><b>' + (purse ? fmtM(purse) : '—') + '</b></div><div><span>Écart</span><b>' + (lg.playoff ? 'Prol.' : gap > 0 ? gap + '<small> coup' + (gap > 1 ? 's' : '') + '</small>' : '—') + '</b></div></div>' +

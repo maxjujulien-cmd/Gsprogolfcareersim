@@ -73,7 +73,7 @@ function vGolfer() {
   if (g && !g.ph && GFX.faces.length && GFX.on) { try { if (phAssignAll()) persist(); } catch (e) { } }
   let h = '';
   const flagBadge = (g && g.nat) ? '<div style="position:absolute;top:14px;right:16px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))" aria-hidden="true">' + flagVisual(g.nat, 62) + '</div>' : '';
-  const hctx = (id === 0 ? 'Toi \u00b7 ' : '') + (g ? g.a + ' ans' + (g.nat ? ' \u00b7 ' + esc(g.nat) : '') : '') + (l >= 0 ? ' \u00b7 ' + LEAGUE_NAMES[l] : g && g.rcl ? ' \u00b7 <span>Classe de recrues</span> ' + yr(g.rcl) : '');
+  const hctx = (id === 0 ? 'Toi \u00b7 ' : '') + (g ? (g.a != null ? g.a + ' ans' : '') + (g.nat ? ' \u00b7 ' + esc(g.nat) : '') : '') + (l >= 0 ? ' \u00b7 ' + LEAGUE_NAMES[l] : g && g.rcl ? ' \u00b7 <span>Classe de recrues</span> ' + yr(g.rcl) : '');
   const oldG0 = !g && id !== 0 && S.old ? S.old[id] : null, TR = golferTrophies(id);
   const earnAll = golferHistory(id, false, true).reduce((a, x) => a + (x.pay || 0), 0) || (g ? g.ce : oldG0 ? oldG0.ce : 0) || 0;   // v325 : gains de la Finale inclus
   const CC = g && isPC() && isMgr();   // v429 : sur ordinateur, carte de collection (photo + niveau) à gauche, saison et parcours à droite
@@ -163,7 +163,7 @@ function vGolfer() {
 function gHeadPC(id, g, l) {
   const man = id === 0 && S.mode !== 'sim', ti = man ? 0 : tierOf(g), c = man ? '#4E9A3A' : TIER_HEX[ti], vet = g.a >= 31, pot = man ? '' : vet ? TIERS[peakTierOf(g)][1] : POTS[potOf(g)][1], b = bioOf(id) || {}, hc = hcAt(id), wr = wrPub(id), st = getSt(id), rk = l >= 0 ? (displayRank(l).filter(r => !r.gh).findIndex(r => r.id === id) + 1) || null : null;   // même rang que la carte de saison
   const ini = nameOf(id).split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase(), tr = man ? null : trendLabel(g);
-  const ctx = [g.nat ? flagVisual(g.nat, 18) + ' <span class="notr">' + esc(g.nat) + '</span>' : '', g.a + ' ans', l >= 0 ? LEAGUE_NAMES[l] : g.rcl ? '<span>Classe de recrues</span> ' + yr(g.rcl) : '', b.ct ? '<span class="notr">' + esc(b.ct) + '</span>' : '', b.lf != null ? (b.lf ? 'Gaucher' : 'Droitier') : '', b.h ? fmtHt(b.h) : '', b.w ? fmtWt(b.w) : ''].filter(Boolean).join(' · ');
+  const ctx = [g.nat ? flagVisual(g.nat, 18) + ' <span class="notr">' + esc(g.nat) + '</span>' : '', g.a != null ? g.a + ' ans' : '', l >= 0 ? LEAGUE_NAMES[l] : g.rcl ? '<span>Classe de recrues</span> ' + yr(g.rcl) : '', b.ct ? '<span class="notr">' + esc(b.ct) + '</span>' : '', b.lf != null ? (b.lf ? 'Gaucher' : 'Droitier') : '', b.h ? fmtHt(b.h) : '', b.w ? fmtWt(b.w) : ''].filter(Boolean).join(' · ');
   const num = (v, k) => '<div class="ghn"><b>' + v + '</b><span>' + k + '</span></div>';
   return '<div class="ghead" style="--gc:' + c + '"><div class="ghph">' + (phFrameHTML(id, 'phgh') || '<div class="ghini">' + esc(ini) + '</div>') + '</div><div class="ghid"><h1>' + (id === 0 ? '<span class="ofpill">Toi</span> ' : '') + esc(nameOf(id)) + '</h1><div class="ghctx">' + ctx + '</div>' +
     (man ? '' : '<div class="ghchips"><span class="ghtier">' + TIERS[ti][1] + '</span><span class="ghpot"><span>' + (vet ? 'Sommet' : 'Potentiel') + '</span> · <b>' + pot + '</b></span>' + (tr ? '<span class="ghtr">' + (tr.indexOf('progression') >= 0 ? '▲ ' : tr.indexOf('déclin') >= 0 ? '▼ ' : '') + tr + '</span>' : '') + (g.ph && g.phR ? '<span class="ghtr">⚡ Phénomène</span>' : '') + '</div>') + '</div>' +
