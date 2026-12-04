@@ -661,3 +661,4 @@ Voir les essais dans `docs/analyse-100-saisons.md` (point 2). **Rappel : dans le
 - v461 : grand ménage (69 pages, aucune erreur) et nouveau test automatique « ronde jouée après le chargement d'une sauvegarde » (aucun changement d'équilibre).
 - v462 : carte du terrain en haut de la ronde en « carte de pointage » (option C), photo de la fiche cadrée tête et épaules, « aller directement à » nommé selon ton groupe (affichage seulement).
 - v463 : check-up complet (visite de 71 pages sur ordinateur et téléphone, 2 400 clics au hasard) : fiche du tournoi qui plantait quand une ligne n'avait pas de score, âge « undefined » du golfeur manuel sans âge, réglage avancé « Avance des meilleurs » traduit (aucun changement d'équilibre).
+- v464 : « 5th titre » traduit dans le chapitre « Les champions » (trouvé en tournant la vidéo promo, rangée dans `tools/promo/`).

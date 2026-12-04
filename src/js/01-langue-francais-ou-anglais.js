@@ -7,6 +7,7 @@
 let LANG = 'en';   // v431 : le jeu est toujours en anglais (choix de Max) ; le français reste la langue du code source, traduite à l'affichage
 const I18N_EN = {};
 const I18N_RX = [];
+I18N_RX.push([/^(\d+(?:st|nd|rd|th)) titre$/, '$1 title']);   // v464 : « 5th titre » dans le chapitre « Les champions »
 I18N_RX.push([/^−([\d.,]+) coup à 950$/, '−$1 stroke at 950']);   // v463 : réglage avancé « Avance des meilleurs »
 I18N_RX.push([/^(.+) · trou (\d+) du dernier groupe$/, '$1 · final group on hole $2']);
 Object.assign(I18N_EN, { 'Tu fermes la marche : aucun groupe ne part apr\u00e8s toi.': 'You close it out: no group tees off after you.' });
