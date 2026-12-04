@@ -1,0 +1,214 @@
+<title>Checklist de lancement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, un plan de match concret pour un créateur seul
+   IDEA une carte de parcours : chaque phase est un trou, du départ (le nom) au drapeau (les joueurs en ligne)
+   PICTURE une allée verte de 8 trous en bandeau, chaque trou se remplit quand ses étapes sont cochées
+   COLOUR fond blanc, encre vert-noir, vert gazon dominant, jaune drapeau pour l'accent, sable pour les décisions
+   TYPE Barlow Condensed (bandeaux télé de golf) + Inter
+   LAYOUT titre et 3 chiffres en haut, l'allée pleine largeur dessous, puis les 8 trous en une colonne ; téléphone : même ordre empilé */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#13201a,#e8efe9);--soft:light-dark(#566a5f,#9fb3a7);--line:light-dark(#dbe5de,#24352b);--green:light-dark(#1d6b3f,#3fae6c);--deep:light-dark(#0f3d24,#0a2a18);--flag:#f2c230;--sand:light-dark(#f6eedb,#2b2618);--sandink:light-dark(#6b5418,#e8cf86);--panel:light-dark(#f3f8f4,#14211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+h1,h2,.big{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+.lead{font-size:17px;max-width:62ch;margin:.6em 0 0;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .big{font-size:34px;color:var(--green);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--soft)}
+.course{background:var(--deep);color:#fff}
+.fig{position:relative;height:190px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.course p{margin:10px 0 0;font-size:14px;color:#cfe3d6}
+.reco{background:var(--sand);color:var(--sandink);border-radius:10px;padding:16px 18px;margin-bottom:24px}
+.reco b{color:var(--ink)}
+.reco ul{margin:.4em 0 0;padding-left:1.2em}
+.hole{border-top:2px solid var(--line);padding-block:22px}
+.hh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.num{width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 24px "Barlow Condensed",sans-serif}
+.hole.done .num{background:var(--flag);color:#13201a}
+h2{font-size:28px}
+.hh small{display:block;color:var(--soft);font-size:14px}
+.cnt{font:600 18px "Barlow Condensed",sans-serif;color:var(--soft);white-space:nowrap}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.step.dec{background:var(--sand);border-color:transparent}
+.step input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+.step label{font-weight:600;cursor:pointer}
+.step.on label{text-decoration:line-through;text-decoration-color:var(--green);color:var(--soft)}
+.step p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tag.r{background:var(--green);color:#fff;border-color:transparent}
+.tag.d{background:var(--flag);color:#13201a;border-color:transparent}
+.tag.l{background:transparent}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.m{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.foot{color:var(--soft);font-size:14px}
+#sync{font-size:13px;color:var(--soft)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.fig{height:150px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.kpi .big{font-size:28px}}
+</style>
+
+<div class="band"><div class="wrap top">
+  <div>
+    <h1>Du jeu sur ton ordi aux joueurs en ligne</h1>
+    <p class="lead">Les 8 étapes pour mettre The Basement Open sur Internet : du nom de domaine jusqu'au jour où des inconnus s'inscrivent et jouent leur carrière. Coche au fur et à mesure, tes coches sont gardées.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="big" id="kDone">0/0</div><span>étapes cochées</span></div>
+    <div class="kpi"><div class="big">≈ 60 $</div><span>par an au minimum</span></div>
+    <div class="kpi"><div class="big">4–8</div><span>semaines, sans se presser</span></div>
+  </div>
+</div></div>
+
+<div class="band course"><div class="wrap">
+  <div class="fig" id="fig"></div>
+  <p>Chaque trou se remplit quand toutes ses étapes sont cochées. Le drapeau jaune marque le prochain trou à jouer.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="reco"><b>Ma recommandation : commencer simple.</b>
+    <ul>
+      <li>Une <b>bêta gratuite</b>, jouable directement dans le navigateur, <b>sans comptes</b> : les sauvegardes restent sur l'ordinateur du joueur, comme aujourd'hui.</li>
+      <li>« S'inscrire » veut dire au début : laisser son courriel pour suivre le jeu et recevoir les nouvelles versions.</li>
+      <li>Les comptes en ligne et la vente viendront seulement si les joueurs sont au rendez-vous (trou 7).</li>
+    </ul>
+  </div>
+  <div id="holes"></div>
+
+  <section class="hole" style="border-top-width:2px">
+    <h2 style="margin-bottom:10px">Ce que ça te coûte</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Poste</th><th>Version simple (recommandée)</th><th>Si ça grossit</th></tr></thead>
+      <tbody>
+        <tr><td>Nom de domaine (.com)</td><td class="m">15–25 $/an</td><td class="m">+ 15–25 $ par domaine de plus</td></tr>
+        <tr><td>Hébergement du site et du jeu</td><td class="m">0 $</td><td class="m">0–25 $/mois</td></tr>
+        <tr><td>Courriel à ton nom de domaine</td><td class="m">0 $ (redirection)</td><td class="m">≈ 8 $/mois</td></tr>
+        <tr><td>Liste d'inscriptions courriel</td><td class="m">0 $ (jusqu'à ≈ 1 000)</td><td class="m">≈ 15–30 $/mois</td></tr>
+        <tr><td>Immatriculation au REQ (nom d'entreprise)</td><td class="m">≈ 40 $ + mise à jour annuelle</td><td class="m">société : plus cher</td></tr>
+        <tr><td>Vente du jeu</td><td class="m">—</td><td class="m">≈ 5 % + 0,50 $ par vente</td></tr>
+        <tr><td>Comptes et sauvegardes en ligne</td><td class="m">—</td><td class="m">0–25 $/mois + beaucoup de travail</td></tr>
+      </tbody>
+    </table></div>
+    <p class="foot">Montants approximatifs en dollars canadiens, à vérifier au moment d'acheter. Marques de commerce : la recherche est gratuite, un dépôt coûte plusieurs centaines de dollars par pays (facultatif au début).</p>
+  </section>
+  <p id="sync">Coches gardées sur cet appareil.</p>
+</div></div>
+
+<script>
+{
+const H=[
+ {t:"Les décisions de départ",s:"Avant de dépenser un sou",st:[
+  ["d1","Gratuit, payant, ou les deux ?","Option la plus courante : une bêta gratuite d'abord, puis peut-être une version payante plus tard (ou un « payez ce que vous voulez »).",["Décision","Recommandé : gratuit au début"]],
+  ["d2","Avec ou sans comptes de joueurs ?","Sans comptes : rien à gérer, aucun mot de passe, le jeu marche déjà ainsi. Avec comptes : sauvegardes dans le nuage, mais un gros chantier (les sauvegardes de longues carrières dépassent 30 Mo).",["Décision","Recommandé : sans comptes"]],
+  ["d3","Comment on joue : en ligne, en fichier, ou les deux ?","En ligne : on ouvre le site et on joue. Fichier : on télécharge IndoorGolfCareer.html pour le PC du simulateur (pratique sans Internet). Les deux se font sans effort de plus.",["Décision","Recommandé : les deux"]]]},
+ {t:"Le nom et l'adresse",s:"Le seul choix difficile à défaire",st:[
+  ["n1","Vérifier le nom dans les marques de commerce","Recherche gratuite dans la base de l'OPIC (Canada) et celle de l'USPTO (États-Unis) : « Basement Open », « Basement Tour ». Aucun résultat dans le golf ou les jeux = feu vert.",["Gratuit"]],
+  ["n2","Acheter le domaine","thebasementopen.com, et basementopen.com s'il est libre (il redirigera vers le premier). Chez Cloudflare, Porkbun ou Namecheap ; la protection de tes coordonnées (WHOIS) est gratuite chez eux.",["15–25 $/an","Recommandé : Cloudflare"]],
+  ["n3","Réserver les noms sur les réseaux sociaux","Même si tu ne publies pas tout de suite : YouTube, Instagram, TikTok, Facebook, Reddit, et un serveur Discord.",["Gratuit"]],
+  ["n4","Une adresse courriel au nom du jeu","Par exemple info@thebasementopen.com, redirigée gratuitement vers ta boîte habituelle (Cloudflare), ou une vraie boîte chez Zoho ou Google.",["0–8 $/mois"]]]},
+ {t:"Préparer le jeu pour le public",s:"Tout ce qui est correct pour toi, mais pas pour un partage",st:[
+  ["j1","Remplacer la photo du trophée (Wanamaker)","Probablement protégée : la remplacer par une image dessinée ou générée qui t'appartient.",["Obligatoire"]],
+  ["j2","Remplacer la photo de la carte du trou et les autres images d'Internet","La photo du trou et toute image dont on ne connaît pas l'origine.",["Obligatoire"]],
+  ["j3","Vérifier les photos des golfeurs","Celles de ta bibliothèque : si elles viennent de vrais golfeurs ou d'un autre jeu, les remplacer par des visages générés ou les initiales.",["Obligatoire"]],
+  ["j4","Vérifier les listes de noms","Les fichiers de noms viennent d'OOTP : s'assurer qu'on peut les réutiliser, sinon bâtir nos propres listes (je peux le faire).",["À vérifier"]],
+  ["j5","Terrains et GSPro : la bonne façon d'en parler","Dire « compatible avec GSPro », sans logo ni partenariat sous-entendu. Les fiches de terrains : garder nos propres textes et des liens, et demander à SGT avant de reprendre leurs données.",["À vérifier"]],
+  ["j6","Renommer le jeu partout","Titre, écran d'accueil, nom du fichier, nom des sauvegardes, vidéo promo.",["Je m'en occupe"]],
+  ["j7","Grand ménage avant publication","Visite complète en anglais, une ronde jouée de bout en bout, test sur Chrome, Edge, Safari et Firefox, sur ordinateur, tablette et téléphone.",["Je m'en occupe"]]]},
+ {t:"Le côté légal au Québec",s:"Peu de choses, mais à faire dans l'ordre",st:[
+  ["l1","Immatriculer ton entreprise au REQ","Obligatoire si tu fais affaire sous un autre nom que le tien (« The Basement Open »). Entreprise individuelle : en ligne, environ 40 $, puis une mise à jour chaque année.",["≈ 40 $","Si tu vends"]],
+  ["l2","Politique de confidentialité (Loi 25)","Dès que tu recueilles des courriels : dire ce que tu gardes, pourquoi, et comment se désinscrire. Tu es le responsable des renseignements personnels.",["Obligatoire"]],
+  ["l3","Conditions d'utilisation","Une page simple : le jeu est fourni tel quel, les sauvegardes sont la responsabilité du joueur, pas de lien officiel avec GSPro ni le PGA Tour.",["Recommandé"]],
+  ["l4","Taxes (TPS/TVQ) et impôts","Seulement si tu vends. Inscription obligatoire au-delà de 30 000 $ de ventes sur 12 mois. Plus simple : vendre par un revendeur qui perçoit les taxes du monde entier pour toi (trou 7). Revenus à déclarer dans tous les cas.",["Si tu vends"]]]},
+ {t:"Mettre le site en ligne",s:"Le jeu est une seule page : c'est le cas le plus facile",st:[
+  ["s1","Choisir l'hébergeur","Cloudflare Pages, Netlify ou GitHub Pages : gratuits et largement suffisants. Cloudflare garde le domaine et le site au même endroit.",["0 $","Recommandé : Cloudflare Pages"]],
+  ["s2","Relier le site au dépôt GitHub","Chaque nouvelle version poussée sur GitHub se met en ligne toute seule, avec les mêmes tests qu'aujourd'hui.",["Je m'en occupe"]],
+  ["s3","Brancher le domaine et le cadenas HTTPS","Quelques clics ; le certificat de sécurité est automatique et gratuit.",["Gratuit"]],
+  ["s4","Bâtir la page d'accueil","La vidéo promo, 4 ou 5 captures, « Play now », l'inscription courriel, une foire aux questions (comment jouer avec GSPro, où vont les sauvegardes) et les pages légales.",["Je m'en occupe"]],
+  ["s5","Alléger le chargement","Le jeu pèse environ 14 Mo : compresser les photos et afficher une barre de chargement pour les connexions lentes.",["Je m'en occupe"]],
+  ["s6","Statistiques de visites","Cloudflare Web Analytics : gratuit, sans témoins (cookies), donc pas de bandeau de consentement.",["Gratuit"]]]},
+ {t:"Les inscriptions et la bêta",s:"Avoir des joueurs avant d'avoir un public",st:[
+  ["b1","Créer la liste courriel","MailerLite ou Brevo : formulaire intégré à la page d'accueil, confirmation par courriel, désinscription en un clic.",["0 $ jusqu'à ≈ 1 000"]],
+  ["b2","Ouvrir le Discord","Salons : annonces, bugs, idées, partage de carrières. C'est là que naissent les histoires de joueurs.",["Gratuit"]],
+  ["b3","Bouton « Signaler un bug » dans le jeu","Un formulaire simple (Tally ou Google Forms) qui joint la version du jeu.",["Je m'en occupe"]],
+  ["b4","Bêta fermée : 10 à 20 golfeurs","Amis et joueurs de simulateur de handicaps variés, pendant 2 à 4 semaines. Leur poser 3 questions : qu'est-ce qui est confus, qu'est-ce qui accroche, qu'est-ce qui manque.",["Recommandé"]],
+  ["b5","Corriger avant d'ouvrir à tous","Régler les bugs et les incompréhensions de la bêta ; ajouter une page d'accueil « Comment ça marche » dans le jeu si besoin.",["Ensemble"]]]},
+ {t:"Plus tard : vendre et les comptes",s:"Seulement si les joueurs sont au rendez-vous",st:[
+  ["p1","Choisir un revendeur","Paddle ou Lemon Squeezy (ils sont le vendeur officiel : taxes, factures et remboursements réglés pour toi), ou itch.io, très connu des joueurs.",["≈ 5 % + 0,50 $/vente","Facultatif"]],
+  ["p2","Version démo et version complète","Par exemple : démo gratuite de 3 saisons, carrière complète payante, livrée par lien ou clé.",["Facultatif"]],
+  ["p3","Comptes et sauvegardes en ligne","Supabase ou Firebase : connexion, sauvegardes dans le nuage, plusieurs appareils. Le plus gros chantier de la liste.",["0–25 $/mois","Facultatif"]]]},
+ {t:"Le lancement",s:"Le jour où les inconnus arrivent",st:[
+  ["v1","Choisir la date et préparer les messages","Un texte court, la vidéo, 3 captures, le lien.",["Ensemble"]],
+  ["v2","Publier dans les communautés de simulateurs","Reddit (golf simulator), le forum et le Discord de GSPro, la communauté SGT, les groupes Facebook de simulateurs. Lire les règles de chaque groupe avant de publier.",["Gratuit"]],
+  ["v3","Écrire à des créateurs YouTube de simulateur","Leur offrir un accès en avance : une seule vidéo peut amener des centaines de joueurs.",["Gratuit"]],
+  ["v4","Répondre vite les deux premières semaines","Bugs corrigés en quelques jours, nouvelles versions annoncées dans le jeu, sur Discord et par courriel.",["Ensemble"]],
+  ["v5","Ne jamais casser une carrière en cours","Comme aujourd'hui : chaque mise à jour garde les sauvegardes, et le jeu rappelle aux joueurs d'enregistrer leur fichier (un navigateur peut effacer ses données).",["Règle d'or"]]]}
+];
+const ALL=H.flatMap(h=>h.st.map(x=>x[0]));
+let on={};
+let db=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{on=JSON.parse(localStorage.getItem("bo-chk")||"{}")||{}}catch(e){on={}}
+const tagCls=t=>t.startsWith("Recommandé")?"r":t==="Décision"?"d":t==="Facultatif"||t==="Si tu vends"?"l":"";
+const done=h=>h.st.every(x=>on[x[0]]);
+function renderHoles(){
+ document.getElementById("holes").innerHTML=H.map((h,i)=>{
+  const n=h.st.filter(x=>on[x[0]]).length;
+  return `<section class="hole${done(h)?" done":""}" id="trou-${i+1}"><div class="hh"><div class="num">${i+1}</div><div><h2>${h.t}</h2><small>${h.s}</small></div><div class="cnt">${n}/${h.st.length}</div></div><ul class="steps">${h.st.map(([id,t,p,tg])=>`<li class="step${tg.includes("Décision")?" dec":""}${on[id]?" on":""}"><input type="checkbox" id="c-${id}" data-id="${id}"${on[id]?" checked":""}><div><label for="c-${id}">${t}</label><p>${p}</p><div class="tags">${tg.map(x=>`<span class="tag ${tagCls(x)}">${x}</span>`).join("")}</div></div></li>`).join("")}</ul></section>`}).join("");
+ const k=ALL.filter(id=>on[id]).length;
+ document.getElementById("kDone").textContent=k+"/"+ALL.length;
+ draw();
+}
+const fig=document.getElementById("fig");
+function draw(){
+ const W=fig.clientWidth,Hh=fig.clientHeight;if(!W)return;
+ const n=H.length,pad=Math.max(26,W*.04),gap=(W-pad*2)/(n-1),y0=Hh*.55,amp=Hh*.16;
+ const pts=H.map((h,i)=>[pad+i*gap,y0+(i%2?-amp:amp)*.6]);
+ let path=`M${pts[0][0]} ${pts[0][1]}`;
+ for(let i=1;i<n;i++){const [x0,y1]=pts[i-1],[x,y]=pts[i],cx=(x0+x)/2;path+=` C${cx} ${y1} ${cx} ${y} ${x} ${y}`}
+ const next=H.findIndex(h=>!done(h));
+ const r=Math.min(22,gap*.32);
+ let s=`<path d="${path}" fill="none" stroke="#2f8a55" stroke-width="${Math.min(46,gap*.62)}" stroke-linecap="round" opacity=".55"/><path d="${path}" fill="none" stroke="#8fd1a6" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+ pts.forEach(([x,y],i)=>{
+  const h=H[i],k=h.st.filter(z=>on[z[0]]).length,f=k/h.st.length,isD=f===1;
+  const rr=r;
+  s+=`<circle cx="${x}" cy="${y}" r="${rr+4}" fill="#0f3d24"/><circle cx="${x}" cy="${y}" r="${rr}" fill="${isD?"#f2c230":"#1d6b3f"}" stroke="#bfe5cc" stroke-width="2"/>`;
+  if(!isD&&f>0){const a=f*2*Math.PI,ex=x+rr*Math.sin(a),ey=y-rr*Math.cos(a);s+=`<path d="M${x} ${y} L${x} ${y-rr} A${rr} ${rr} 0 ${f>.5?1:0} 1 ${ex} ${ey} Z" fill="#7fcf9a"/>`}
+  s+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${Math.round(rr*.9)}" fill="${isD?"#13201a":"#fff"}">${i+1}</text>`;
+  if(W>=620)s+=`<text x="${x}" y="${y+(i%2?-rr-12:rr+22)}" text-anchor="middle" font-size="13" fill="#cfe3d6">${esc(h.t.replace(/^Le |^Les |^La |^Plus tard : /,"").replace(/^./,c=>c.toUpperCase()))}</text>`;
+  if(i===next){const fx=x+rr*.2,fy=y-rr-4;s+=`<line x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy-34}" stroke="#fff" stroke-width="2"/><path d="M${fx} ${fy-34} l18 6 l-18 6 z" fill="#f2c230"/>`}
+ });
+ fig.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}">${s}</svg>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+document.getElementById("holes").addEventListener("change",async e=>{
+ const id=e.target.dataset.id;if(!id)return;
+ on[id]=e.target.checked;
+ try{localStorage.setItem("bo-chk",JSON.stringify(on))}catch(x){}
+ renderHoles();
+ if(db){try{await db.collection("coches").doc(id).set({f:!!on[id]})}catch(x){document.getElementById("sync").textContent="Coche gardée sur cet appareil seulement (la sauvegarde en ligne a échoué)."}}
+});
+renderHoles();
+(async()=>{
+ try{db=await window.claude?.use?.("db")}catch(e){db=null}
+ if(!db)return;
+ db.collection("coches").onSnapshot(snap=>{
+  snap.docs.forEach(d=>{const v=d.data();if(v&&typeof v.f==="boolean")on[d.id]=v.f});
+  try{localStorage.setItem("bo-chk",JSON.stringify(on))}catch(x){}
+  renderHoles();
+  document.getElementById("sync").textContent="Coches gardées en ligne : tu les retrouves sur tous tes appareils.";
+ },()=>{});
+})();
+}
+</script>
