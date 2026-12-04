@@ -42,6 +42,8 @@ Ce fichier sert à mieux connaître Max d'une session à l'autre. **À la fin d'
 - Pour choisir un terrain GSPro, il cherche d'abord la beauté et le plaisir : bord de mer / falaises et désert / montagne, et surtout pas trop punitif. Le prestige et la ligue ne comptent pas. Il veut toute la liste classée et présentée en détail.
 - Il ne veut qu'un seul assistant sur le jeu (pas de Codex en parallèle) pour ne pas tout mêler. Il est ouvert aux suggestions : en proposer de soi-même quand une idée aiderait vraiment. **Toujours lui annoncer clairement chaque nouvelle fonctionnalité ou amélioration intégrée** (ce qui change dans le jeu, où la trouver).
 - **Toujours répondre en français**, même après des échanges techniques (il l'a remarqué le 29 nov. 2026).
+- Pour le nom du jeu (déc. 2026), il a cherché quelque chose de chaleureux et « maison » : il a aimé « Basement Tour », mais avec « Open » à la fin. Il veut être certain avant d'acheter le domaine.
+- Il pense en entrepreneur prudent : il veut savoir ce que ça coûte, ce qu'il faut faire légalement et comment savoir si les gens viennent, avant de se lancer. Il préfère une conversation par grand sujet (le jeu d'un côté, le site web de l'autre).
 
 ## Décisions d'équilibre à respecter (novembre 2026)
 
@@ -132,6 +134,24 @@ Les détails et les chiffres sont dans `docs/parametres.md`. **Le lire avant tou
   - Onglets **Liste / Archives** (30 nov. 2026, option A choisie par Max) : un élément coché « Vérifié » quitte sa liste et va dans l'onglet Archives, rangé par point avec sa date (`vd`, posée par la page quand Max coche Vérifié) ; décocher « Vérifié » dans les archives le remet dans la liste.
   - Les captures sont des fichiers de la page : les lire avec `Artifact` (`action: read`, `path` = l'identifiant dans `img`).
 - **Fonctionnement** : Max coche **À faire** (`af`) puis me dit « règle ce qui est à faire ». Je lis `mods` (et `avis`) avec `ArtifactData`, je prends les éléments `af: true` et `fait: false`, je reviens vers Max point par point pour confirmer ce que je vais faire, je les règle, puis **je coche `fait: true`** (update avec `if_version`). **Je ne touche jamais à `af` ni à `ver`** : c'est Max qui coche Vérifié quand l'élément est réglé à son goût.
+
+## Site web et lancement public (décembre 2026, en préparation)
+
+Une conversation à part s'occupe du site web. Elle travaille **dans ce même dépôt** (dossier `site/`, à créer), jamais dans un autre.
+
+- **Nom du jeu** : « The Basement Open » (sous-titre proposé : « Your Golf Career Starts Downstairs »), choix favori de Max, pas encore confirmé. Plan B : « The Bunker Open » (recherches Google plus encombrées). Noms écartés parce que déjà pris ou risqués : Next Tee, TourBound, Home Tour, tout nom avec « The Open » seul (marque du R&A), tout nom proche de SGT.
+- **Domaine** : thebasementopen.com (et basementopen.com s'il est libre, redirigé). Max vérifie lui-même s'il est libre : le réseau de la session bloque les recherches de domaines, et **Max a refusé d'ouvrir ce réseau : ne pas le redemander**.
+- **Checklist de lancement** : https://claude.ai/artifact/9QvtjJsQL52NkjscM4KRdb (copie : `docs/checklist-lancement.html`). 8 trous, 41 étapes ; les coches de Max sont dans la base de la page, collection `coches` (un document par étape, `f` = coché). Les lire avec `ArtifactData` pour savoir où il en est ; **ne jamais cocher à sa place**. Pour changer la liste, republier la page (mêmes identifiants d'étapes, sinon ses coches se perdent) et mettre la copie à jour dans `docs/`.
+- **Recommandations faites à Max** (à confirmer avec lui, étape « Les décisions de départ ») :
+  - bêta gratuite, jouable dans le navigateur, **sans comptes** : les sauvegardes restent sur l'ordinateur du joueur, comme aujourd'hui ; « s'inscrire » = laisser son courriel (MailerLite ou Brevo) ;
+  - le fichier autonome à télécharger reste offert (PC du simulateur) ;
+  - hébergement Cloudflare Pages relié au dépôt (mise en ligne automatique), domaine chez Cloudflare ;
+  - pour mesurer le trafic sans comptes : Cloudflare Web Analytics (visites, pays, provenance, sans témoins) et des **compteurs anonymes dans le jeu** (carrières commencées, rondes jouées sur GSPro, saisons terminées, fichiers téléchargés, handicaps et défis choisis) avec Umami ou Plausible. Proposé le 4 déc. 2026, Max n'a pas encore répondu : rien n'est dans le jeu ;
+  - vente et comptes en ligne seulement plus tard, si les joueurs sont au rendez-vous (Paddle, Lemon Squeezy ou itch.io ; Supabase ou Firebase).
+- **Avant toute publication publique**, remplacer ce qui n'appartient pas à Max : photo du trophée (`src/assets/champ-img.webp`), photo du trou (`src/assets/hole-img.webp`), photos des golfeurs de sa bibliothèque (`44-*.js`), et vérifier les listes de noms OOTP (`public/ootp-names*.js`) et l'usage des données SGT. Dire « compatible avec GSPro », sans logo.
+- **Québec** : immatriculation au REQ si le jeu est exploité sous un autre nom que celui de Max (environ 40 $) ; politique de confidentialité (Loi 25) dès qu'on recueille des courriels ou des compteurs ; TPS/TVQ seulement en cas de ventes (au-delà de 30 000 $ sur 12 mois, ou passer par un revendeur qui perçoit les taxes).
+- **Ne pas mêler les conversations** : la conversation « site » travaille sur `site/` et la checklist. Un changement dans le jeu (renommage, photos, compteurs, bouton « Signaler un bug ») suit les règles habituelles (options, accord de Max, nouvelle version, tests, artifact) et se fait dans une seule conversation à la fois. Avant de toucher au jeu, faire `git pull` pour partir de la dernière version.
+- Vidéo promo (62 s, en anglais) : outils dans `tools/promo/` (voir `LISEZMOI.md`), à refaire avec le nouveau nom.
 
 ## Idées en attente (Max a dit « plus tard »)
 
